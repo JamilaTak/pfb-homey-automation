@@ -97,14 +97,23 @@ Marqueurs (tags) disponibles :
 - Type de cas : `nominal`, `exception`, `erreur` (définitions ci-dessous)
 - Numéro de test : `TEST07-1`, `TEST07-2`, ... , `TEST08-1`, `TEST08-5`, `TEST08-9`, `TEST08-12`
 
-Type de cas (qui est à l'origine du problème ?) :
-- `nominal` : scénario normal, tout se passe bien, le résultat attendu est un succès.
+Type de cas (selon le comportement attendu du système ou de qui est à l'origine du problème ?) :
+- `nominal` : scénario principal de la User Story (le « chemin heureux »). Tout se passe bien et le résultat attendu est un succès. Il peut couvrir tout le parcours (de bout en bout) ou seulement une étape partielle de ce parcours. 
 - `exception` : l'utilisateur fait une action interdite ou invalide (saisie incorrecte, date impossible, non connecté...) et le système doit la refuser.
 - `erreur` : l'action de l'utilisateur est normale, mais l'état du système ou des données ne permet pas de la réussir (donnée manquante, configuration absente, incohérence...).
+
+Scénario alternatif (non codé dans cette version) : 
+- `alternatif` (pas de tag, non codé) : autre parcours valide, qui réussit, mais qui n'est pas le parcours principal de la User Story (demande -> confirmation -> paiement). Il est repéré dans le plan de test, mais il n'est pas automatisé dans cette version. 
+- Scénarios alternatifs identifiés : annulation du voyage par le voyageur, refus de la réservation par l'hôte, initialisation des données de paiement de l'hôte.
 
 Tests codés :
 - US07 (P1) : 07-1 et 07-2 (nominal) ; 07-3, 07-6, 07-7, 07-10, 07-11, 07-12, 07-15, 07-17 (exception)
 - US08 (P2) : 08-1, 08-5 et 08-12 (nominal) ; 08-9 (erreur)
+
+Non automatisés dans cette version (évolutions possibles) : 
+- Cas d'exception de la US07 : champs vides ou au format invalide (saisies largement bloquées par l'interface, validation relevant d'un niveau de test inférieur). Seuls les cas d'exception clés sont automatisés.
+- Scénarios alternatifs de la US08 (voir ci-dessus).
+
 
 ## Résultats
 Les rapports sont générés dans le dossier `results/` :
