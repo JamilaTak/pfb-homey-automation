@@ -2,8 +2,8 @@
 # ---------- Application ----------
 ${BASE_URL}                         http://livraison3.testacademy.fr/
 ${BROWSER}                          chrome
-# Options Chrome : évite le pop-up "mot de passe" qui ferait échouer le test
-${OPTIONS_CHROME}                   add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False}); add_argument("--disable-features=PasswordLeakDetection")
+# Options Chrome : évite le pop-up "mot de passe" et l'avertissement HTTPS (le site de test est en http) qui feraient échouer le test 
+${OPTIONS_CHROME}                   add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False}); add_argument("--disable-features=PasswordLeakDetection,HttpsUpgrades,HttpsFirstBalancedMode,HttpsFirstBalancedModeAutoEnable")
 # Taille de fenêtre du fichier .side (le bloc de réservation n'est affiché qu'en grand écran)
 ${LARGEUR_FENETRE}                  1550
 ${HAUTEUR_FENETRE}                  830
